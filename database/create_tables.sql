@@ -18,3 +18,13 @@ CREATE TABLE IF NOT EXISTS zone(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(80) NOT NULL UNIQUE
 );
+
+CREATE TABLE IF NOT EXISTS trajet(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    depot_id INT NOT NULL,
+    zone_id INT NOT NULL,
+    distance_km NUMERIC(8,2) NOT NULL CHECK (distance_km > 0),
+    UNIQUE(depot_id, zone_id),
+    FOREIGN KEY (depot_id) REFERENCES depot(id),
+    FOREIGN KEY (zone_id) REFERENCES zone(id)
+);
