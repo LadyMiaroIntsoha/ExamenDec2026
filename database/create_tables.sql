@@ -28,3 +28,27 @@ CREATE TABLE IF NOT EXISTS trajet(
     FOREIGN KEY (depot_id) REFERENCES depot(id),
     FOREIGN KEY (zone_id) REFERENCES zone(id)
 );
+
+CREATE TABLE affectation(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    date_jour DATE NOT NULL,
+    moto_id INT NOT NULL,
+    livreur_id INT NOT NULL,
+    UNIQUE (date_jour, moto_id),
+    UNIQUE (date_jour, livreur_id),
+    FOREIGN KEY (moto_id) REFERENCES moto(id),
+    FOREIGN KEY (livreur_id) REFERENCES livreur(id)
+);
+
+CREATE TABLE tournee(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    affectation_id INT NOT NULL,
+    trajet_id INT NOT NULL,
+    debut DATETIME NOT NULL,
+    fin DATETIME NOT NULL,
+    recette NUMERIC(12, 2) NOT NULL CHECK (recette >= 0),
+    carburant NUMERIC(12, 2) NOT NULL CHECK (carburant >= 0),
+    CHECK (fin > debut),
+    FOREIGN KEY (affectation_id) REFERENCES affectation(id) ON DELETE CASCADE,
+    FOREIGN KEY (trajet_id) REFERENCES trajet(id)
+);
