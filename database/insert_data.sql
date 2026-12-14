@@ -9,3 +9,23 @@ INSERT INTO livreur (nom) VALUES
     ('RASOA Hanta'),
     ('RANDRIA Tojo'),
     ('RABE Mamy');
+
+INSERT INTO depot (nom) VALUES
+    ('Dépôt Ankorondrano'),
+    ('Dépôt Isotry');
+
+INSERT INTO zone (nom) VALUES
+    ('Analakely'),
+    ('Ivandry'),
+    ('Andravoahangy'),
+    ('Ambohijatovo');
+
+INSERT INTO trajet (depot_id, zone_id, distance_km) VALUES
+    (1, 1, 12),
+    (1, 2, 8),
+    (1, 3, 14),
+    (1, 4, 16),
+    (2, 1, 7),
+    (2, 2, 18),
+    (2, 3, 6),
+    (2, 4, 9);
