@@ -17,6 +17,10 @@ $router->group('', function(Router $router) use ($app) {
 		$app->render('welcome', [ 'message' => 'Niova ve? You are gonna do great things!' ]);
 	});
 
+	$router->get('/test-db', function() use ($app) {
+		echo 'Connexion OK, base : ' . $app->db()->fetchField('SELECT DATABASE()');
+	});
+
 	$router->get('/route-iray', function() use ($app) {
 		echo '<h1>route iray ve!</h1>';
 	});
