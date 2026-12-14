@@ -62,3 +62,19 @@ CREATE TABLE panne (
     CHECK (date_fin >= date_debut),
     FOREIGN KEY (moto_id) REFERENCES moto(id)
 );
+
+CREATE TABLE versement_minimum (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    moto_id INT NOT NULL,
+    date_effet DATE NOT NULL,
+    montant NUMERIC(12,2) NOT NULL CHECK (montant >= 0),
+    UNIQUE (moto_id, date_effet),
+    FOREIGN KEY (moto_id) REFERENCES moto(id)
+);
+
+CREATE TABLE taux_salaire (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    date_effet DATE NOT NULL UNIQUE,
+    taux_haut NUMERIC(5,2) NOT NULL CHECK (taux_haut BETWEEN 0 AND 100),
+    taux_bas NUMERIC(5,2) NOT NULL CHECK (taux_bas BETWEEN 0 AND 100)
+);
