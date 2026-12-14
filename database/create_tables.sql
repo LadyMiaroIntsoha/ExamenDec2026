@@ -52,3 +52,13 @@ CREATE TABLE tournee(
     FOREIGN KEY (affectation_id) REFERENCES affectation(id) ON DELETE CASCADE,
     FOREIGN KEY (trajet_id) REFERENCES trajet(id)
 );
+
+CREATE TABLE panne (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    moto_id INT NOT NULL,
+    date_debut DATE NOT NULL,
+    date_fin DATE NOT NULL,
+    motif VARCHAR(150),
+    CHECK (date_fin >= date_debut),
+    FOREIGN KEY (moto_id) REFERENCES moto(id)
+);
