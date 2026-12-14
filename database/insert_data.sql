@@ -87,3 +87,8 @@ INSERT INTO tournee (affectation_id, trajet_id, debut, fin, recette, carburant) 
     (17, 5, '2026-12-03 10:30:00', '2026-12-03 11:31:00', 10800, 2100),
     (18, 3, '2026-12-03 07:30:00', '2026-12-03 08:52:00', 19600, 4200),
     (18, 6, '2026-12-03 10:30:00', '2026-12-03 12:04:00', 26700, 5400);
+
+INSERT INTO panne (moto_id, date_debut, date_fin, motif) VALUES
+    (3, '2026-11-26', '2026,11-27', 'Crevaison'),
+    (2, '2026-11-28', '2026-12-02', 'Moteur en réparation'),
+    (4, '2026-12-03', '2026-12-03', 'Vidange');
