@@ -4,6 +4,7 @@ use app\controllers\ApiExampleController;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
+use app\controllers\TourneeController;
 
 /** 
  * @var Router $router 
@@ -12,6 +13,8 @@ use flight\net\Router;
 
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
+
+	$router->get('/tournees/nouvelle', [ TourneeController ::class, 'formulaire']);
 
 	$router->get('/', function() use ($app) {
 		$app->render('welcome', [ 'message' => 'Niova ve? You are gonna do great things!' ]);
