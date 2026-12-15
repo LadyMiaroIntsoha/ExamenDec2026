@@ -45,6 +45,9 @@
         <input type="datetime-local" name="fin" id="" value="<?= $e($old['fin'] ?? '') ?>" required>
     </label></p>
 
+    <p><label for="">Montant de la recette (frais de livraison encaissés,Ar) <br>
+        <input type="number" name="recette" min="0" step="any" value="<?= $e($old['recette'] ?? '') ?>" required></label></p>
+
 	<button type="submit">Enregistrer la tournée</button>
 </form>
 </body>
