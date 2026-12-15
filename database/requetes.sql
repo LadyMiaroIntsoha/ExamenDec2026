@@ -57,3 +57,12 @@ LEFT JOIN affectation a ON a.moto_id = m.id
 LEFT JOIN tournee t ON t.affectation_id = a.id
 GROUP BY m.id, m.immatriculation
 ORDER BY benefice DESC;
+
+
+--3. Total du montant bénéfice par jour
+SELECT a.date_jour,
+    SUM(t.recette - t.carburant) AS benefice
+FROM affectation a
+JOIN tournee t ON t.affectation_id = a.ID
+GROUP BY a.date_jour
+ORDER BY a.date_jour;
