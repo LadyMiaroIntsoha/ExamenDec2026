@@ -41,6 +41,10 @@
 	<p><label>Date et heure de début<br>
 		<input type="datetime-local" name="debut" value="<?= $e($old['debut'] ?? '') ?>" required></label></p>
 
+    <p><label for="">Date et heure de fin <br>
+        <input type="datetime-local" name="fin" id="" value="<?= $e($old['fin'] ?? '') ?>" required>
+    </label></p>
+
 	<button type="submit">Enregistrer la tournée</button>
 </form>
 </body>
