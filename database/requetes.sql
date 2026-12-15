@@ -48,3 +48,12 @@ LEFT JOIN tournee t ON t.affectation_id = a.id
 LEFT JOIN trajet tr ON tr.id = t.trajet_id
 GROUP BY a.id, a.date_jour, m.immatriculation, l.nom
 ORDER BY a.date_jour, m.immatriculation;
+
+--2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant
+SELECT m.immatriculation AS moto,
+    COALESCE(SUM(t.recette - t.carburant), 0) AS benefice
+FROM moto m
+LEFT JOIN affectation a ON a.moto_id = m.id
+LEFT JOIN tournee t ON t.affectation_id = a.id
+GROUP BY m.id, m.immatriculation
+ORDER BY benefice DESC;
