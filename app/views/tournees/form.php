@@ -48,6 +48,9 @@
     <p><label for="">Montant de la recette (frais de livraison encaissés,Ar) <br>
         <input type="number" name="recette" min="0" step="any" value="<?= $e($old['recette'] ?? '') ?>" required></label></p>
 
+    <p><label for="">Montant du carburant (Ar) <br>
+        <input type="number" name="carburant" min="0" step="any" value="<?= $e($old['carburant'] ?? '') ?>" required></label></p>
+
 	<button type="submit">Enregistrer la tournée</button>
 </form>
 </body>
