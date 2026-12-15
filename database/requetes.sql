@@ -66,3 +66,26 @@ FROM affectation a
 JOIN tournee t ON t.affectation_id = a.ID
 GROUP BY a.date_jour
 ORDER BY a.date_jour;
+
+--4. Tournées les plus rentables par jour
+SELECT *
+FROM (
+    SELECT a.date_jour,
+           t.id              AS tournee_id,
+           m.immatriculation AS moto,
+           l.nom             AS livreur,
+           t.recette,
+           t.carburant,
+           t.recette - t.carburant AS benefice,
+           1 + (SELECT COUNT(*)
+                FROM tournee t2
+                JOIN affectation a2 ON a2.id = t2.affectation_id
+                WHERE a2.date_jour = a.date_jour
+                  AND t2.recette - t2.carburant > t.recette - t.carburant) AS rang
+    FROM tournee t
+    JOIN affectation a ON a.id = t.affectation_id
+    JOIN moto    m ON m.id = a.moto_id
+    JOIN livreur l ON l.id = a.livreur_id
+) x
+WHERE rang = 1
+ORDER BY date_jour;
