@@ -15,6 +15,7 @@ use app\controllers\TourneeController;
 $router->group('', function(Router $router) use ($app) {
 
 	$router->get('/tournees/nouvelle', [ TourneeController ::class, 'formulaire']);
+	$router->post('/tournees', [TourneeController::class, 'enregistrer']);
 
 	$router->get('/', function() use ($app) {
 		$app->render('welcome', [ 'message' => 'Niova ve? You are gonna do great things!' ]);
